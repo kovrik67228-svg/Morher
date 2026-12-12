@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Для мамы ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
+    overflow: hidden;
+    background: linear-gradient(135deg, #ffe0ed, #ffb6d5, #fff0f5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Georgia, serif;
+}
+
+.container {
+    text-align: center;
+    padding: 25px;
+    animation: appear 2s ease;
+    z-index: 2;
+}
+
+h1 {
+    color: #ff238b;
+    font-size: clamp(35px, 8vw, 65px);
+    text-shadow: 0 0 15px white, 0 0 30px #ff69b4;
+    animation: glow 2s infinite alternate;
+}
+
+p {
+    color: #d63384;
+    font-size: 23px;
+    margin-top: 25px;
+}
+
+.heart {
+    font-size: 65px;
+    margin-top: 20px;
+    animation: beat 1s infinite;
+}
+
+.petal {
+    position: absolute;
+    top: -30px;
+    color: #ff69b4;
+    animation: fall linear infinite;
+    pointer-events: none;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(720deg);
+    }
+}
+
+@keyframes beat {
+    50% { transform: scale(1.25); }
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 10px white; }
+    to { text-shadow: 0 0 30px #ff1493; }
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: scale(.7); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>ЛЮБИМОЙ<br>МОМОЧКЕ ❤️</h1>
+    <p>Ты самая лучшая мама на свете!</p>
+    <div class="heart">💗</div>
+    <p>Я тебя очень люблю! 🌸</p>
+</div>
+
+<script>
+for (let i = 0; i < 45; i++) {
+    let petal = document.createElement("div");
+    petal.className = "petal";
+    petal.innerHTML = ["🌸", "🌺", "💮"][Math.floor(Math.random()*3)];
+    petal.style.left = Math.random() * 100 + "vw";
+    petal.style.animationDuration = (5 + Math.random()*8) + "s";
+    petal.style.animationDelay = Math.random()*8 + "s";
+    petal.style.fontSize = (15 + Math.random()*20) + "px";
+    document.body.appendChild(petal);
+}
+</script>
+
+</body>
+</html>
